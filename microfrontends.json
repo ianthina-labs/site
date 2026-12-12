@@ -11,7 +11,8 @@
       "packageName": "app",
       "routing": [
         {
-          "paths": ["/app/:path*"]
+          "group": "app",
+          "paths": ["/app", "/app/:path*"]
         }
       ]
     },
@@ -19,7 +20,7 @@
       "packageName": "sunset",
       "routing": [
         {
-          "paths": ["/sunset/:path*"]
+          "paths": ["/sunset", "/sunset/:path*"]
         }
       ]
     },
@@ -27,7 +28,7 @@
       "packageName": "scan",
       "routing": [
         {
-          "paths": ["/scan/:path*"]
+          "paths": ["/scan", "/scan/:path*"]
         }
       ]
     },
@@ -35,7 +36,7 @@
       "packageName": "migrate",
       "routing": [
         {
-          "paths": ["/migrate/:path*"]
+          "paths": ["/migrate", "/migrate/:path*"]
         }
       ]
     },
@@ -43,7 +44,7 @@
       "packageName": "vault",
       "routing": [
         {
-          "paths": ["/vault/:path*"]
+          "paths": ["/vault", "/vault/:path*"]
         }
       ]
     },
