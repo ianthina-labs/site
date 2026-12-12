@@ -48,10 +48,10 @@
       ]
     },
     "ianthina-guard": {
-      "packageName": "guard",
+      "packageName": "@ianthina/guard-app",
       "routing": [
         {
-          "paths": ["/guard/:path*"]
+          "paths": ["/guard", "/guard/:path*"]
         }
       ]
     }
