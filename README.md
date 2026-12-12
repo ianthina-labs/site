@@ -7,7 +7,7 @@ Default application of the Ianthina **Vercel microfrontends** group. Power hub f
 ## Stack
 
 - Next.js App Router + TypeScript + pnpm
-- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) **v0.4.4** — Swiss Quant landing + `HubShell` chrome
+- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) **v0.4.6** — Swiss Quant landing + native-mobile `HubShell` (`AppBar` / `MobileTabBar` / `BottomSheet` / `ListCard`)
 - [`@vercel/microfrontends`](https://vercel.com/docs/microfrontends) + root `microfrontends.json`
 - **No Next.js `basePath`.** Path ownership is via App Router nesting under `app/<name>/...` in each child repo (core = `/app`) plus microfrontends routing.
 
@@ -51,7 +51,9 @@ pnpm build
 
 ## Design
 
-Landing: Swiss Quant composition from `@ianthina/ui` (`LandingNav` → `LandingHeroQuant` → `LiveRunSection` → `ProductIndex` → `LandingHowItWorks` → `Footer`). Hub chrome for other routes. No gradients, glows, glassmorphism, or emoji. Violet reserved for protected / primary actions.
+Landing: Swiss Quant composition from `@ianthina/ui` (`LandingNav` → `LandingHeroQuant` → `LiveRunSection` → `ProductIndex` → `LandingHowItWorks` → `Footer`). Hub chrome for other routes. Below 768px, `HubShell` switches to AppBar + MobileTabBar; approvals use `BottomSheet`, tables use `ListCard`, sticky primary actions sit above the tab bar. Desktop layout unchanged. Read-only lookups never require a wallet. No gradients, glows, glassmorphism, or emoji. Violet reserved for protected / primary actions.
+
+Mobile screenshots (390×844): `docs/screenshots/mobile/`.
 
 ## License
 

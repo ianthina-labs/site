@@ -4,8 +4,11 @@ import {
   ActionCard,
   AgentDock,
   AgentSnippet,
+  BottomSheet,
+  Button,
   HubShell,
   PlanCard,
+  ToolTrace,
   WalletButtonUI,
   type IanthinaTheme,
 } from "@ianthina/ui";
@@ -17,18 +20,69 @@ import {
   INTENT_SUGGESTIONS,
 } from "@/lib/agent-demo";
 import { isChildAppPath } from "@/lib/site";
+import { useIsMobile } from "@/lib/use-is-mobile";
 import { HubAgentProvider, useHubAgent } from "./hub-agent-context";
+
+function AgentPlanBody({
+  onApprove,
+  approveHint,
+}: {
+  onApprove: () => void;
+  approveHint: string | null;
+}) {
+  const { run, simulate, startIntent, walletConnected } = useHubAgent();
+  if (!run) return null;
+
+  return (
+    <div className="hub-dock-footer">
+      <ToolTrace steps={run.steps} />
+      <PlanCard
+        title={run.planTitle}
+        summary={run.planSummary}
+        beforeScore={run.beforeScore}
+        afterScore={run.afterScore}
+        costLabel={run.costLabel}
+        riskLabel={run.riskLabel}
+        gasLabel={run.gasLabel}
+        simulating={false}
+        onSimulate={simulate}
+        onApprove={onApprove}
+        onEdit={() => startIntent(run.intent)}
+      >
+        <ActionCard
+          title={run.needsWallet ? "Signature gate" : "Read-only seal"}
+          description={
+            run.needsWallet
+              ? walletConnected
+                ? "Wallet connected. Approve & sign seals the plan."
+                : "Approve & sign needs Connect. Simulate stays open."
+              : "No wallet required — paste an address or ENS to continue."
+          }
+          status={
+            run.approved ? "done" : run.simulated ? "ready" : "pending"
+          }
+        />
+        {approveHint ? (
+          <p className="hub-approve-hint" role="status">
+            {approveHint}
+          </p>
+        ) : null}
+      </PlanCard>
+      <AgentSnippet title="Agent twin" language="mcp" code={run.snippetMcp} />
+    </div>
+  );
+}
 
 function HubChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
+  const isMobile = useIsMobile();
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const {
     run,
     dockOpen,
     setDockOpen,
     startIntent,
-    simulate,
     approve,
     walletConnected,
     connectWallet,
@@ -58,7 +112,8 @@ function HubChrome({ children }: { children: ReactNode }) {
       return;
     }
     setApproveHint(null);
-  }, [approve]);
+    setDockOpen(false);
+  }, [approve, setDockOpen]);
 
   return (
     <HubShell
@@ -96,7 +151,7 @@ function HubChrome({ children }: { children: ReactNode }) {
         />
       }
       agentDock={
-        run ? (
+        !isMobile && run ? (
           <AgentDock
             open={dockOpen}
             onOpenChange={setDockOpen}
@@ -106,57 +161,55 @@ function HubChrome({ children }: { children: ReactNode }) {
             steps={run.steps}
             progress={run.progress}
             footer={
-              <div className="hub-dock-footer">
-                <PlanCard
-                  title={run.planTitle}
-                  summary={run.planSummary}
-                  beforeScore={run.beforeScore}
-                  afterScore={run.afterScore}
-                  costLabel={run.costLabel}
-                  riskLabel={run.riskLabel}
-                  gasLabel={run.gasLabel}
-                  simulating={false}
-                  onSimulate={simulate}
-                  onApprove={onApprove}
-                  onEdit={() => startIntent(run.intent)}
-                >
-                  <ActionCard
-                    title={
-                      run.needsWallet ? "Signature gate" : "Read-only seal"
-                    }
-                    description={
-                      run.needsWallet
-                        ? walletConnected
-                          ? "Wallet connected. Approve & sign seals the plan."
-                          : "Approve & sign needs Connect. Simulate stays open."
-                        : "No wallet required — paste an address or ENS to continue."
-                    }
-                    status={
-                      run.approved
-                        ? "done"
-                        : run.simulated
-                          ? "ready"
-                          : "pending"
-                    }
-                  />
-                  {approveHint ? (
-                    <p className="hub-approve-hint" role="status">
-                      {approveHint}
-                    </p>
-                  ) : null}
-                </PlanCard>
-                <AgentSnippet
-                  title="Agent twin"
-                  language="mcp"
-                  code={run.snippetMcp}
-                />
-              </div>
+              <AgentPlanBody onApprove={onApprove} approveHint={approveHint} />
             }
           />
         ) : null
       }
     >
       {children}
+
+      {isMobile && run ? (
+        <>
+          <BottomSheet
+            open={dockOpen}
+            onOpenChange={setDockOpen}
+            title={run.planTitle}
+            theme={theme === "dark" ? "dark" : "light"}
+            footer={
+              <Button
+                type="button"
+                variant="primary"
+                className="hub-touch-cta"
+                onClick={onApprove}
+              >
+                {run.needsWallet && !walletConnected
+                  ? "Connect to approve"
+                  : "Approve & sign"}
+              </Button>
+            }
+          >
+            <p className="ia-meta hub-sheet-intent">{run.intent}</p>
+            <p className="hub-sheet-lede">
+              {run.reasoning} Read-only lookups stay wallet-optional.
+            </p>
+            <AgentPlanBody onApprove={onApprove} approveHint={approveHint} />
+          </BottomSheet>
+
+          {!run.approved ? (
+            <div className="ia-sticky-action">
+              <Button
+                type="button"
+                variant="primary"
+                className="hub-touch-cta"
+                onClick={() => setDockOpen(true)}
+              >
+                Review plan
+              </Button>
+            </div>
+          ) : null}
+        </>
+      ) : null}
     </HubShell>
   );
 }
