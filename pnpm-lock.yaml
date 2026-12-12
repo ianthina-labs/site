@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@ianthina/ui':
-        specifier: github:ianthina-labs/ui#v0.4.1
-        version: https://codeload.github.com/ianthina-labs/ui/tar.gz/71a7a9346ebc6908ba5776cb02d129c5fb9e0742(@rainbow-me/rainbowkit@file:vendor/rainbowkit-stub)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: github:ianthina-labs/ui#v0.4.4
+        version: https://codeload.github.com/ianthina-labs/ui/tar.gz/e25330d99b40869c16ae3cc3599e19ca4fc3b77b(@rainbow-me/rainbowkit@file:vendor/rainbowkit-stub)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@rainbow-me/rainbowkit':
         specifier: file:vendor/rainbowkit-stub
         version: file:vendor/rainbowkit-stub
@@ -207,9 +207,9 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/71a7a9346ebc6908ba5776cb02d129c5fb9e0742':
-    resolution: {tarball: https://codeload.github.com/ianthina-labs/ui/tar.gz/71a7a9346ebc6908ba5776cb02d129c5fb9e0742}
-    version: 0.4.1
+  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/e25330d99b40869c16ae3cc3599e19ca4fc3b77b':
+    resolution: {tarball: https://codeload.github.com/ianthina-labs/ui/tar.gz/e25330d99b40869c16ae3cc3599e19ca4fc3b77b}
+    version: 0.4.4
     engines: {node: '>=18'}
     peerDependencies:
       '@rainbow-me/rainbowkit': '>=2.0.0'
@@ -2863,7 +2863,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/71a7a9346ebc6908ba5776cb02d129c5fb9e0742(@rainbow-me/rainbowkit@file:vendor/rainbowkit-stub)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/e25330d99b40869c16ae3cc3599e19ca4fc3b77b(@rainbow-me/rainbowkit@file:vendor/rainbowkit-stub)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-checkbox': 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-context-menu': 2.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

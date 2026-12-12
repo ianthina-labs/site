@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { Host_Grotesk, Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import { HubProvider } from "@/components/hub-provider";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -19,6 +19,12 @@ const jetbrains = JetBrains_Mono({
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
+  display: "swap",
+});
+
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -75,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} ${outfit.variable} h-full`}
+      className={`${inter.variable} ${jetbrains.variable} ${outfit.variable} ${hostGrotesk.variable} h-full`}
     >
       <body className="min-h-full antialiased">
         <HubProvider>{children}</HubProvider>

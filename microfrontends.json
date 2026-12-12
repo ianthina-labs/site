@@ -4,11 +4,11 @@
     "ianthina-site": {
       "packageName": "site",
       "development": {
-        "fallback": "ianthina.xyz"
+        "fallback": "ianthina-site.vercel.app"
       }
     },
     "ianthina-app": {
-      "packageName": "app",
+      "packageName": "ianthina-app",
       "routing": [
         {
           "group": "app",
@@ -17,7 +17,7 @@
       ]
     },
     "ianthina-sunset": {
-      "packageName": "sunset",
+      "packageName": "ianthina-sunset",
       "routing": [
         {
           "paths": ["/sunset", "/sunset/:path*"]
@@ -25,7 +25,7 @@
       ]
     },
     "ianthina-scan": {
-      "packageName": "scan",
+      "packageName": "ianthina-scan",
       "routing": [
         {
           "paths": ["/scan", "/scan/:path*"]
@@ -33,7 +33,7 @@
       ]
     },
     "ianthina-migrate": {
-      "packageName": "migrate",
+      "packageName": "ianthina-migrate",
       "routing": [
         {
           "paths": ["/migrate", "/migrate/:path*"]
@@ -41,7 +41,7 @@
       ]
     },
     "ianthina-vault": {
-      "packageName": "vault",
+      "packageName": "@ianthina/vault-app",
       "routing": [
         {
           "paths": ["/vault", "/vault/:path*"]

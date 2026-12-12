@@ -161,7 +161,13 @@ function HubChrome({ children }: { children: ReactNode }) {
   );
 }
 
+/** HubShell chrome for non-landing pages. Landing uses LandingNav instead. */
 export function HubProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname() || "/";
+  if (pathname === "/") {
+    return <>{children}</>;
+  }
+
   return (
     <HubAgentProvider>
       <HubChrome>{children}</HubChrome>
