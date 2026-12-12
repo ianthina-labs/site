@@ -7,14 +7,15 @@ Default application of the Ianthina **Vercel microfrontends** group. Power hub f
 ## Stack
 
 - Next.js App Router + TypeScript + pnpm
-- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) **v0.3.0** (`HubShell`, `SideNav`, `CommandPalette`, marketing primitives)
+- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) **v0.4.1** (`HubShell`, IntentBar ⌘K, AgentDock, marketing primitives)
 - [`@vercel/microfrontends`](https://vercel.com/docs/microfrontends) + root `microfrontends.json`
+- **No Next.js `basePath`.** Path ownership is via App Router nesting under `app/<name>/...` in each child repo (core = `/app`) plus microfrontends routing. Assets and links resolve under `/<name>`.
 
 ## Pages (this app)
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Hub landing (construction hero, readout, products directory, how-it-works) |
+| `/` | Hub landing (structural — hero direction deferred to UI package) |
 | `/about` | Lab positioning |
 | `/settings` | Read-only hub prefs |
 | `/products/*` | Redirects to child app paths |
@@ -54,11 +55,11 @@ On the Vercel side you still need to:
 2. Enable a microfrontends group with **`ianthina-site` as the default application**
 3. Deploy this repo as `ianthina-site` (root directory `.`, framework Next.js, install `pnpm install`, build `pnpm build`)
 4. Point production domains at the group; set `NEXT_PUBLIC_SITE_URL`
-5. Deploy child app repos with matching `basePath` / path ownership when ready
+5. Deploy child apps with App Router routes under their path prefix (no Next `basePath`); for `ianthina-vault`, Root Directory `app` is expected when the vault package lives there
 
 ## Design
 
-Instrument hub chrome + Schematic construction graphics. Swiss editorial numerals only on the landing sample. No gradients, glows, glassmorphism, or emoji. Violet reserved for protected / primary actions.
+Instrument hub chrome + Schematic construction graphics. Landing hero is intentionally minimal pending Brandon’s UI package direction. No gradients, glows, glassmorphism, or emoji. Violet reserved for protected / primary actions.
 
 ## License
 

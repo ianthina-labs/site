@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { isChildAppPath } from "@/lib/site";
 
+/** Structural hub landing — hero direction deferred to UI package. */
 export function HubLanding() {
   const router = useRouter();
 

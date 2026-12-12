@@ -1,6 +1,6 @@
 {
   "name": "site",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Ianthina Labs hub — default app of the Ianthina Vercel microfrontends group.",
   "license": "Apache-2.0",
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ianthina/ui": "github:ianthina-labs/ui#v0.3.0",
+    "@ianthina/ui": "github:ianthina-labs/ui#v0.4.1",
     "@rainbow-me/rainbowkit": "file:vendor/rainbowkit-stub",
     "@vercel/microfrontends": "^2.4.2",
     "next": "16.5.1",
