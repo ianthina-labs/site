@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import {
+  Geist_Mono,
+  Host_Grotesk,
+  Inter,
+  Outfit,
+} from "next/font/google";
 import { HubProvider } from "@/components/hub-provider";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -10,9 +15,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -63,9 +68,17 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: siteConfig.name,
+  },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F7F5FC" },
     { media: "(prefers-color-scheme: dark)", color: "#110E1C" },
@@ -81,9 +94,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} ${outfit.variable} ${hostGrotesk.variable} h-full`}
+      className={`${inter.variable} ${geistMono.variable} ${outfit.variable} ${hostGrotesk.variable} h-full`}
     >
-      <body className="min-h-full antialiased">
+      <body className="min-h-dvh antialiased">
         <HubProvider>{children}</HubProvider>
       </body>
     </html>

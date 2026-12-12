@@ -3,12 +3,17 @@
 
 @theme inline {
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), "Geist Mono", "JetBrains Mono",
+    ui-monospace, monospace;
 }
 
 :root {
+  --ia-font-ui: var(--font-inter), "Inter", system-ui, sans-serif;
+  --ia-font-mono: var(--font-geist-mono), "Geist Mono", "JetBrains Mono",
+    ui-monospace, monospace;
   --ia-font-editorial: var(--font-editorial), "Host Grotesk", "Space Grotesk",
     system-ui, sans-serif;
+  --ia-font-display: var(--font-outfit), "Outfit", system-ui, sans-serif;
 }
 
 .ia-landing-page {
@@ -22,6 +27,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -33,9 +40,59 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--ia-bg, #110e1c);
   color: var(--ia-fg, #f7f5fc);
   font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Prevent iOS zoom on focus */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select,
+  button {
+    font-size: 16px;
+  }
+
+  button,
+  a,
+  [role="button"],
+  .ia-btn,
+  .ia-list-card,
+  .ia-mobile-tabbar-item,
+  .ia-app-bar-intent,
+  .ia-landing-nav-menu-btn {
+    min-height: 44px;
+  }
+
+  .ia-btn,
+  .ia-mobile-tabbar-item,
+  .ia-app-bar-intent,
+  .ia-landing-nav-menu-btn,
+  .ia-list-card {
+    min-width: 44px;
+  }
+}
+
+.hub-mono-ellipsis {
+  font-family: var(--ia-font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: bottom;
 }
 
 .hub-hero-title-row {
@@ -49,6 +106,8 @@ body {
   flex-direction: column;
   gap: 1rem;
   max-width: 52rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .hub-doc-body {
@@ -57,6 +116,7 @@ body {
   gap: 0.85rem;
   line-height: 1.55;
   color: var(--ia-fg-secondary);
+  min-width: 0;
 }
 
 .hub-doc-body p {
@@ -88,6 +148,7 @@ body {
   align-items: baseline;
   border-top: 1px solid var(--ia-separator);
   padding-top: 0.55rem;
+  min-width: 0;
 }
 
 .hub-doc-facts dt {
@@ -100,14 +161,27 @@ body {
 
 .hub-doc-facts dd {
   margin: 0;
-  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--ia-font-mono);
   font-size: 0.875rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hub-doc-cards {
+  display: none;
+}
+
+.hub-settings-desktop {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
 }
 
 .hub-dock-footer {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .hub-approve-hint {
@@ -119,4 +193,59 @@ body {
 .hub-status-line {
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+.hub-sheet-intent {
+  margin: 0 0 0.35rem;
+}
+
+.hub-sheet-lede {
+  margin: 0 0 0.85rem;
+  color: var(--ia-fg-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.hub-touch-cta {
+  min-height: 44px;
+  width: 100%;
+}
+
+.hub-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.35rem;
+  text-decoration: none;
+  color: var(--ia-accent, #7b4eff);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .hub-doc-facts--desktop,
+  .hub-settings-desktop {
+    display: none;
+  }
+
+  .hub-doc-cards {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .hub-doc {
+    max-width: none;
+  }
+
+  /* No hover-only affordances on phones */
+  .hub-doc a:hover,
+  .hub-card-link:hover {
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .ia-sticky-action {
+    display: none;
+  }
 }
