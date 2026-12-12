@@ -1,15 +1,31 @@
 export const siteConfig = {
   name: "Ianthina Labs",
   product: "Ianthina",
-  tagline: "Post-quantum account security for Monad",
+  tagline: "Quantum-safe accounts for Monad",
   description:
-    "Ianthina Labs builds Ianthina — ML-DSA (FIPS 204) smart-account tooling for Monad. Bridge to native quantum-resistant accounts with Core, Sunset, Scan, Migrate, Vault, and Guard. Testnet-only and unaudited.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ianthina.labs",
+    "Ianthina Labs builds hybrid ECDSA + ML-DSA-44 account tooling for Monad — Scan, Migrate, Vault, Guard, and Sunset. Testnet-only and unaudited.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ianthina.xyz",
   github: "https://github.com/ianthina-labs",
-  docs: "https://github.com/ianthina-labs/docs",
+  docs: "https://docs.ianthina.xyz",
   chain: {
-    name: "Monad testnet",
+    name: "Monad Testnet",
     id: 10143,
   },
-  monadNativeQr: "Q1 2027",
 } as const;
+
+/** Paths owned by child microfrontends — use hard navigations. */
+export const CHILD_APP_PREFIXES = [
+  "/app",
+  "/sunset",
+  "/scan",
+  "/migrate",
+  "/vault",
+  "/guard",
+] as const;
+
+export function isChildAppPath(href: string): boolean {
+  if (/^https?:\/\//.test(href)) return false;
+  return CHILD_APP_PREFIXES.some(
+    (prefix) => href === prefix || href.startsWith(`${prefix}/`),
+  );
+}

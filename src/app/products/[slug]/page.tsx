@@ -1,47 +1,21 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ProductPageView } from "@/components/product-page";
-import { getProduct, products } from "@/lib/products";
+import { redirect, notFound } from "next/navigation";
+import { PRODUCT_REDIRECTS } from "@/lib/product-redirects";
 
 type ProductParams = { slug: string };
 
 export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+  return Object.keys(PRODUCT_REDIRECTS).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<ProductParams>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) {
-    return { title: "Product" };
-  }
-
-  return {
-    title: product.name,
-    description: product.summary,
-    alternates: { canonical: product.href },
-    openGraph: {
-      title: `${product.name} · Ianthina Labs`,
-      description: product.summary,
-      url: product.href,
-    },
-  };
-}
-
-export default async function ProductPage({
+export default async function ProductRedirectPage({
   params,
 }: {
   params: Promise<ProductParams>;
 }) {
   const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) {
+  const target = PRODUCT_REDIRECTS[slug];
+  if (!target) {
     notFound();
   }
-
-  return <ProductPageView product={product} />;
+  redirect(target);
 }

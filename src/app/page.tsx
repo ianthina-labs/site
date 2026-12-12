@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/home-page";
+import { HubLanding } from "@/components/hub-landing";
 
 export default function Page() {
-  return <HomePage />;
+  return <HubLanding />;
 }

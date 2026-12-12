@@ -1,36 +1,41 @@
-# Ianthina Labs site
+# Ianthina Labs — site (hub)
 
-Marketing site for **Ianthina Labs** — the lab behind **Ianthina**, post-quantum (ML-DSA, FIPS 204) account security for [Monad](https://www.monad.xyz/).
+Default application of the Ianthina **Vercel microfrontends** group. Power hub for quantum-safe account tooling on Monad.
 
-> **Testnet only. Unaudited.** Everything linked from this site targets Monad testnet (chain `10143`). Do not use with real funds.
+> **Testnet only. Unaudited.** Child apps target Monad testnet (chain `10143`). Do not use with real funds.
 
 ## Stack
 
-- Next.js App Router + TypeScript
-- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) design system (currently a **vendored v0.1.0** tarball under `vendor/` — git installs hit a broken `prepare`/DTS build; swap to published v0.2.0 when tagged)
-- pnpm
-- Vercel-ready from the repo root
+- Next.js App Router + TypeScript + pnpm
+- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) **v0.3.0** (`HubShell`, `SideNav`, `CommandPalette`, marketing primitives)
+- [`@vercel/microfrontends`](https://vercel.com/docs/microfrontends) + root `microfrontends.json`
 
-## Pages
+## Pages (this app)
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Hero, threat, product grid, how it works, testnet notice, CTA |
-| `/products/core` | PQ smart account verifiers |
-| `/products/sunset` | Emergency recovery / exit |
-| `/products/scan` | Quantum-exposure scanner + x402 audit API |
-| `/products/migrate` | EOA → PQ account wizard & CLI |
-| `/products/vault` | PQ vault with spend policies |
-| `/products/guard` | Spend-policy guard accounts |
-| `/about` | Lab positioning vs Monad native QR accounts |
+| `/` | Hub landing (construction hero, readout, products directory, how-it-works) |
+| `/about` | Lab positioning |
+| `/settings` | Read-only hub prefs |
+| `/products/*` | Redirects to child app paths |
 
-Also: GitHub (`https://github.com/ianthina-labs`) and docs (`https://github.com/ianthina-labs/docs`).
+Child apps (routed by the microfrontends group, not this package):
+
+| Path | Vercel project |
+| --- | --- |
+| `/app` | `ianthina-app` |
+| `/sunset` | `ianthina-sunset` |
+| `/scan` | `ianthina-scan` |
+| `/migrate` | `ianthina-migrate` |
+| `/vault` | `ianthina-vault` |
+| `/guard` | `ianthina-guard` |
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev          # Next on the microfrontends-assigned port
+pnpm proxy        # optional: group proxy for polyrepo local routing
 ```
 
 ```bash
@@ -39,32 +44,21 @@ pnpm typecheck
 pnpm build
 ```
 
-Copy `.env.example` to `.env.local` when you have app URLs.
+## Microfrontends
 
-## Environment variables
+`microfrontends.json` lives in this default app (`ianthina-site`). Application keys match Vercel project names. See [Vercel microfrontends](https://vercel.com/docs/microfrontends).
 
-| Variable | Purpose | Fallback |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL / metadata | `https://ianthina.labs` |
-| `NEXT_PUBLIC_APP_URL` | Ianthina Core / main app | `#` |
-| `NEXT_PUBLIC_SUNSET_URL` | Sunset app | `#` |
-| `NEXT_PUBLIC_SCAN_URL` | Scan app | `#` |
-| `NEXT_PUBLIC_MIGRATE_URL` | Migrate app | `#` |
-| `NEXT_PUBLIC_VAULT_URL` | Vault app | `#` |
-| `NEXT_PUBLIC_GUARD_URL` | Guard app | `#` |
+On the Vercel side you still need to:
 
-## Vercel
+1. Create / link projects: `ianthina-site`, `ianthina-app`, `ianthina-sunset`, `ianthina-scan`, `ianthina-migrate`, `ianthina-vault`, `ianthina-guard`
+2. Enable a microfrontends group with **`ianthina-site` as the default application**
+3. Deploy this repo as `ianthina-site` (root directory `.`, framework Next.js, install `pnpm install`, build `pnpm build`)
+4. Point production domains at the group; set `NEXT_PUBLIC_SITE_URL`
+5. Deploy child app repos with matching `basePath` / path ownership when ready
 
-- **Root directory:** `.` (repo root)
-- **Framework:** Next.js (auto-detected)
-- **Install:** `pnpm install`
-- **Build:** `pnpm build`
-- **Node:** 20+
-- Set the `NEXT_PUBLIC_*` env vars above for Production / Preview as apps come online
+## Design
 
-## Brand
-
-Palette and shell mark come from `@ianthina/ui` / [ianthina-labs/brand](https://github.com/ianthina-labs/brand): primary `#7B4EFF`, Monad `#836EF9`, Outfit for display.
+Instrument hub chrome + Schematic construction graphics. Swiss editorial numerals only on the landing sample. No gradients, glows, glassmorphism, or emoji. Violet reserved for protected / primary actions.
 
 ## License
 

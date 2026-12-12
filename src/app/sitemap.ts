@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,11 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    ...products.map((product) => ({
-      url: `${siteConfig.url}${product.href}`,
+    {
+      url: `${siteConfig.url}/settings`,
       lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
   ];
 }

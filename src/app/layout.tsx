@@ -1,9 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
-import { Providers } from "@/components/providers";
-import { SiteShell } from "@/components/site-shell";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { HubProvider } from "@/components/hub-provider";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -27,7 +38,7 @@ export const metadata: Metadata = {
     "ML-DSA",
     "FIPS 204",
     "smart accounts",
-    "quantum-resistant",
+    "quantum-safe",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   creator: siteConfig.name,
@@ -44,13 +55,8 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/",
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
@@ -67,11 +73,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrains.variable} ${outfit.variable} h-full`}
+    >
       <body className="min-h-full antialiased">
-        <Providers>
-          <SiteShell>{children}</SiteShell>
-        </Providers>
+        <HubProvider>{children}</HubProvider>
       </body>
     </html>
   );

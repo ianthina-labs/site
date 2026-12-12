@@ -1,0 +1,11 @@
+{
+  "name": "@rainbow-me/rainbowkit",
+  "version": "2.0.0-stub",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  }
+}
