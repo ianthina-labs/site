@@ -6,6 +6,16 @@
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  --ia-font-editorial: var(--font-editorial), "Host Grotesk", "Space Grotesk",
+    system-ui, sans-serif;
+}
+
+.ia-landing-page {
+  --ia-font-editorial: var(--font-editorial), "Host Grotesk", "Space Grotesk",
+    system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
