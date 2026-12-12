@@ -1,0 +1,60 @@
+{
+  "$schema": "https://openapi.vercel.sh/microfrontends.json",
+  "applications": {
+    "ianthina-site": {
+      "packageName": "site",
+      "development": {
+        "fallback": "ianthina.xyz"
+      }
+    },
+    "ianthina-app": {
+      "packageName": "app",
+      "routing": [
+        {
+          "group": "app",
+          "paths": ["/app", "/app/:path*"]
+        }
+      ]
+    },
+    "ianthina-sunset": {
+      "packageName": "sunset",
+      "routing": [
+        {
+          "paths": ["/sunset", "/sunset/:path*"]
+        }
+      ]
+    },
+    "ianthina-scan": {
+      "packageName": "scan",
+      "routing": [
+        {
+          "paths": ["/scan", "/scan/:path*"]
+        }
+      ]
+    },
+    "ianthina-migrate": {
+      "packageName": "migrate",
+      "routing": [
+        {
+          "paths": ["/migrate", "/migrate/:path*"]
+        }
+      ]
+    },
+    "ianthina-vault": {
+      "packageName": "vault",
+      "routing": [
+        {
+          "paths": ["/vault", "/vault/:path*"]
+        }
+      ]
+    },
+    "ianthina-guard": {
+      "packageName": "@ianthina/guard-app",
+      "routing": [
+        {
+          "paths": ["/guard", "/guard/:path*"]
+        }
+      ]
+    }
+  }
+}

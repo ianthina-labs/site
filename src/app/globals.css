@@ -1,0 +1,112 @@
+@import "@ianthina/ui/styles.css";
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ia-bg, #110e1c);
+  color: var(--ia-fg, #f7f5fc);
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.hub-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hub-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 52rem;
+}
+
+.hub-doc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  line-height: 1.55;
+  color: var(--ia-fg-secondary);
+}
+
+.hub-doc-body p {
+  margin: 0;
+}
+
+.hub-doc-body strong {
+  color: var(--ia-fg);
+  font-weight: 600;
+}
+
+.hub-doc-body a {
+  color: var(--ia-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hub-doc-facts {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.hub-doc-facts > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-top: 1px solid var(--ia-separator);
+  padding-top: 0.55rem;
+}
+
+.hub-doc-facts dt {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ia-fg-tertiary);
+}
+
+.hub-doc-facts dd {
+  margin: 0;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.hub-dock-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hub-approve-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ia-danger, #e85d5d);
+}
+
+.hub-status-line {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
