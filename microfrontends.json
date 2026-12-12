@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/microfrontends.json",
+  "applications": {
+    "ianthina-site": {
+      "development": {
+        "fallback": "https://ianthina-app.vercel.app"
+      }
+    },
+    "ianthina-app": {
+      "packageName": "ianthina-app",
+      "routing": [
+        {
+          "group": "app",
+          "paths": ["/app", "/app/:path*"]
+        }
+      ]
+    }
+  }
+}
