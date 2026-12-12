@@ -7,7 +7,7 @@ Marketing site for **Ianthina Labs** — the lab behind **Ianthina**, post-quant
 ## Stack
 
 - Next.js App Router + TypeScript
-- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) design system (`pnpm add github:ianthina-labs/ui#v0.1.0`)
+- [`@ianthina/ui`](https://github.com/ianthina-labs/ui) design system (currently a **vendored v0.1.0** tarball under `vendor/` — git installs hit a broken `prepare`/DTS build; swap to published v0.2.0 when tagged)
 - pnpm
 - Vercel-ready from the repo root
 

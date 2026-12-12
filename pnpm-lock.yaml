@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@ianthina/ui':
-        specifier: github:ianthina-labs/ui#v0.1.0
-        version: https://codeload.github.com/ianthina-labs/ui/tar.gz/c7a4977580acb5c8e78c9777137f576678c37ed7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/ianthina-ui-0.1.0.tgz
+        version: file:vendor/ianthina-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.19)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -201,8 +201,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/c7a4977580acb5c8e78c9777137f576678c37ed7':
-    resolution: {tarball: https://codeload.github.com/ianthina-labs/ui/tar.gz/c7a4977580acb5c8e78c9777137f576678c37ed7}
+  '@ianthina/ui@file:vendor/ianthina-ui-0.1.0.tgz':
+    resolution: {integrity: sha512-aKKyAqhy9b3sFuHx0ZgDoWtL80fjoQ5G864LoEmjKFrBfsTSCoH4k/oRFzq6WwO+fLRJfLEjEP1oLPBvGB+wsA==, tarball: file:vendor/ianthina-ui-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=18'}
     peerDependencies:
@@ -2725,7 +2725,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@ianthina/ui@https://codeload.github.com/ianthina-labs/ui/tar.gz/c7a4977580acb5c8e78c9777137f576678c37ed7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@ianthina/ui@file:vendor/ianthina-ui-0.1.0.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-checkbox': 1.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-context-menu': 2.4.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
